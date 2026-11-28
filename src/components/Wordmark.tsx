@@ -5,7 +5,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className={`flex shrink-0 items-center gap-3 ${light ? 'text-white' : 'text-[#105762]'}`}>
       <img
-        src="/images/logo/Logo.webp"
+        src="/images/logo/Logo.webp?v=2"
         alt=""
         aria-hidden="true"
         className={`h-14 w-14 shrink-0 object-contain sm:h-[72px] sm:w-[72px] ${light ? 'rounded-full bg-[#faf8f2] p-1' : ''}`}

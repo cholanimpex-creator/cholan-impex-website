@@ -1,22 +1,29 @@
 import { useState } from 'react';
+import { CookieConsent } from '@/components/CookieConsent';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { Preloader } from '@/components/Preloader';
 import { products } from '@/data/products';
 import { useRoute } from '@/lib/router';
+import { useDocumentMeta } from '@/lib/seo';
 import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { CustomSourcingPage } from '@/pages/CustomSourcingPage';
 import { HomePage } from '@/pages/HomePage';
+import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { QualityLogisticsPage } from '@/pages/QualityLogisticsPage';
+import { QuotePage } from '@/pages/QuotePage';
+import { TermsPage } from '@/pages/TermsPage';
 
 function App() {
   const { path, search } = useRoute();
   const [revealed, setRevealed] = useState(false);
   const selectedProduct = products.find(p => path === `/products/${p.id}`);
+
+  useDocumentMeta(path);
 
   const renderPage = () => {
     if (path === '/') return <HomePage revealed={revealed} />;
@@ -25,6 +32,9 @@ function App() {
     if (selectedProduct) return <ProductDetailPage product={selectedProduct} />;
     if (path === '/sourcing') return <CustomSourcingPage />;
     if (path === '/quality') return <QualityLogisticsPage />;
+    if (path === '/quote') return <QuotePage search={search} />;
+    if (path === '/privacy-policy') return <PrivacyPolicyPage />;
+    if (path === '/terms') return <TermsPage />;
     return <ContactPage search={search} />;
   };
 
@@ -37,6 +47,7 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp visible={path === '/' ? revealed : true} />
+      <CookieConsent />
     </>
   );
 }

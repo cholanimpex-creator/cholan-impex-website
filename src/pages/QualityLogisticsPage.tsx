@@ -1,5 +1,6 @@
 import { PageIntro } from '@/components/PageIntro';
 import { plantation } from '@/data/site';
+import { CertificationsSection } from '@/sections/CertificationsSection/CertificationsSection';
 import { QualitySection } from '@/sections/QualitySection/QualitySection';
 import { QualityStandardsSection } from '@/sections/QualityStandardsSection/QualityStandardsSection';
 import { QuoteSection } from '@/sections/QuoteSection/QuoteSection';
@@ -8,17 +9,18 @@ export function QualityLogisticsPage() {
   return (
     <>
       <PageIntro
-        label="Quality & logistics"
+        label="Quality & Certifications"
         title={
           <>
-            From source
+            Verified Quality,
             <br />
-            <em>to shipment</em>
+            <em>Transparent Compliance</em>
           </>
         }
-        text="Careful checks. Considered packaging. Clear communication. A coordinated approach to every stage of your order."
+        text="Pre shipment sample verification, export standard packaging, complete customs documentation, and transparent Indian statutory registrations."
         image={plantation}
       />
+      <CertificationsSection />
       <QualitySection />
       <QualityStandardsSection />
       <QuoteSection />

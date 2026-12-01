@@ -6,7 +6,7 @@ export function ContactPage({ search }: { search: string }) {
   return (
     <>
       <PageIntro
-        label="Start a conversation"
+        label="Contact Cholan Impex · Chennai, India"
         title={
           <>
             Good partnerships
@@ -14,7 +14,7 @@ export function ContactPage({ search }: { search: string }) {
             <em>start here</em>
           </>
         }
-        text="Tell us what you need. We’ll explore the right product, sourcing and shipping solution with you."
+        text="Reach our export desk in Chennai by email, WhatsApp, Telegram, LinkedIn, or our Request for Quotation form."
       />
       <QuoteSection full light search={search} />
       <OfficeSection />

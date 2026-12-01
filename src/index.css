@@ -4,6 +4,14 @@
 @theme {
   --font-sans: 'DM Sans', sans-serif;
   --font-serif: 'Libre Caslon Display', Georgia, serif;
+  --color-royal-green: #173D32;
+  --color-royal-green-deep: #0F2B23;
+  --color-antique-gold: #C6A15B;
+  --color-antique-gold-deep: #A88442;
+  --color-ivory: #F5F0E6;
+  --color-ivory-muted: #EAE2D3;
+  --color-coffee-brown: #38271F;
+  --color-coffee-muted: #5C4940;
 }
 
 @keyframes marquee-rtl {
@@ -95,9 +103,9 @@
 }
 
 @layer base {
-  body { background: #faf8f2; color: #105762; font-family: var(--font-sans); }
+  body { background: #F5F0E6; color: #173D32; font-family: var(--font-sans); }
   h1, h2 { font-family: var(--font-serif); font-weight: 400; }
-  h1 em, h2 em { color: #a45d32; font-style: italic; }
+  h1 em, h2 em { color: #C6A15B; font-style: italic; }
   h2 { font-size: clamp(36px, 3.8vw, 54px); line-height: 1.12; letter-spacing: -0.025em; }
   em { font-weight: 400; }
   button, a, select { -webkit-tap-highlight-color: transparent; }

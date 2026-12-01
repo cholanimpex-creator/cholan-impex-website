@@ -11,24 +11,24 @@ export function AboutPage() {
   return (
     <>
       <PageIntro
-        label="Established 2026 · Chennai, India"
+        label="About Cholan Impex · Chennai, India"
         title={
           <>
             An Indian Heritage,
             <br />
-            <em>A Global Vision</em>
+            <em>A Global Trade Vision</em>
           </>
         }
-        text="South India’s finest on the global table. A new trading company inspired by an enduring tradition of connection."
+        text="Indian coffee, cardamom and spices for international markets. Built on quality, integrity and lasting trade relationships."
         image={plantation}
       />
       <AboutStorySection />
       <VisionMissionSection />
       <LeadershipSection />
-      <div className="border-t border-[#105762]/12">
+      <div className="border-t border-[#173D32]/12">
         <TrustSection />
       </div>
-      <div className="border-t border-[#105762]/12">
+      <div className="border-t border-[#173D32]/12">
         <MarketsSection />
       </div>
       <QuoteSection />

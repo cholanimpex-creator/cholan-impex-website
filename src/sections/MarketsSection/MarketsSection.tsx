@@ -15,23 +15,23 @@ export function MarketsSection() {
     <section className="mx-auto grid max-w-[1360px] items-center gap-10 px-6 py-20 md:grid-cols-[0.72fr_1.28fr] lg:gap-14 lg:px-14">
       <Reveal variant="up">
         <Eyebrow>Our global outlook</Eyebrow>
-        <h2 className="text-[#105762]">
+        <h2 className="text-[#173D32]">
           From South India
           <br />
           <em>to the World</em>
         </h2>
-        <p className="mt-6 max-w-md text-[15px] leading-7 text-[#56615c]">
-          Connecting India’s finest products from Chennai to international buyers across Europe, North America, the Middle East, Asia-Pacific, and beyond.
+        <p className="mt-6 max-w-md text-[15px] leading-7 text-[#38271F]">
+          Connecting India’s finest coffee, cardamom, and spices from Chennai to international importers across Europe, North America, the Middle East, Asia-Pacific, and beyond.
         </p>
         <div className="mt-7 space-y-3 text-sm">
-          <p className="text-[#105762]">
-            <span className="mr-3 text-[#a45d32]">●</span> Chennai, India — our sourcing &amp; export origin
+          <p className="text-[#173D32]">
+            <span className="mr-3 text-[#C6A15B]">●</span> Chennai, India, our sourcing &amp; export hub
           </p>
-          <p className="text-[#105762]">
-            <span className="mr-3 text-[#105762]">●</span> Europe — our primary market focus
+          <p className="text-[#173D32]">
+            <span className="mr-3 text-[#173D32]">●</span> Europe, primary importer &amp; roaster market focus
           </p>
-          <p className="text-[#56615c]">
-            <span className="mr-3 text-[#105762]/70">●</span> North America, Middle East, Africa &amp; Asia-Pacific — global buyer enquiries welcomed
+          <p className="text-[#5C4940]">
+            <span className="mr-3 text-[#173D32]/70">●</span> North America, Middle East, Africa &amp; Asia-Pacific, global B2B enquiries welcomed
           </p>
         </div>
       </Reveal>
@@ -44,7 +44,7 @@ export function MarketsSection() {
         >
           <defs>
             <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
-              <circle cx="3" cy="3" r="1.8" fill="#a7b5a5" />
+              <circle cx="3" cy="3" r="1.8" fill="#B5BFA9" />
             </pattern>
           </defs>
           <path
@@ -56,13 +56,13 @@ export function MarketsSection() {
               <path
                 d={d}
                 fill="none"
-                stroke="#b9652c"
-                strokeWidth={primary ? 1.8 : 1.3}
-                strokeOpacity={primary ? 0.95 : 0.65}
+                stroke="#C6A15B"
+                strokeWidth={primary ? 2 : 1.3}
+                strokeOpacity={primary ? 0.95 : 0.7}
                 strokeDasharray="4 4"
               />
-              <circle cx={x} cy={y} r={primary ? 10 : 7} fill="none" stroke="#105762" strokeOpacity="0.28" />
-              <circle cx={x} cy={y} r={primary ? 5.5 : 4} fill="#105762" />
+              <circle cx={x} cy={y} r={primary ? 10 : 7} fill="none" stroke="#173D32" strokeOpacity="0.28" />
+              <circle cx={x} cy={y} r={primary ? 5.5 : 4} fill="#173D32" />
               <text
                 x={lx}
                 y={ly}
@@ -70,8 +70,8 @@ export function MarketsSection() {
                 fontSize={primary ? 10.5 : 9.5}
                 fontWeight={primary ? 700 : 600}
                 letterSpacing="0.06em"
-                fill="#105762"
-                stroke="#faf8f2"
+                fill="#173D32"
+                stroke="#F5F0E6"
                 strokeWidth="3.5"
                 paintOrder="stroke"
               >
@@ -79,17 +79,17 @@ export function MarketsSection() {
               </text>
             </g>
           ))}
-          <circle cx="391" cy="177" r="18" fill="none" stroke="#b9652c" strokeOpacity="0.35" />
-          <circle cx="391" cy="177" r="11" fill="none" stroke="#b9652c" strokeOpacity="0.55" />
-          <circle cx="391" cy="177" r="6.5" fill="#b9652c" />
+          <circle cx="391" cy="177" r="18" fill="none" stroke="#C6A15B" strokeOpacity="0.4" />
+          <circle cx="391" cy="177" r="11" fill="none" stroke="#C6A15B" strokeOpacity="0.65" />
+          <circle cx="391" cy="177" r="6.5" fill="#C6A15B" />
           <text
             x="404"
             y="198"
             fontSize="10.5"
             fontWeight="700"
             letterSpacing="0.06em"
-            fill="#a45d32"
-            stroke="#faf8f2"
+            fill="#38271F"
+            stroke="#F5F0E6"
             strokeWidth="3.5"
             paintOrder="stroke"
           >

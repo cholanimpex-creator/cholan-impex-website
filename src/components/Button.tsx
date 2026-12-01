@@ -20,10 +20,10 @@ export function Button({
         outline
           ? `border ${
               light
-                ? 'border-white/45 text-white hover:border-white hover:bg-white/10'
-                : 'border-[#105762]/30 bg-white/80 text-[#105762] hover:border-[#105762] hover:bg-[#105762] hover:text-white'
+                ? 'border-[#F5F0E6]/45 text-[#F5F0E6] hover:border-[#C6A15B] hover:bg-[#C6A15B]/15'
+                : 'border-[#173D32]/30 bg-white/85 text-[#173D32] hover:border-[#173D32] hover:bg-[#173D32] hover:text-[#F5F0E6]'
             }`
-          : 'bg-[#b9652c] text-white shadow-xs hover:bg-[#985022] hover:shadow-md'
+          : 'bg-[#173D32] text-[#F5F0E6] shadow-xs hover:bg-[#0F2B23] hover:shadow-md'
       }`}
     >
       <span>{children}</span>

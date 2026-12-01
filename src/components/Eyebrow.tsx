@@ -13,7 +13,7 @@ export function Eyebrow({
     <p
       className={`mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] ${
         center ? 'justify-center' : ''
-      } ${light ? 'text-[#e8c39d]' : 'text-[#956039]'}`}
+      } ${light ? 'text-[#C6A15B]' : 'text-[#A88442]'}`}
     >
       <span className="h-px w-7 bg-current" />
       {children}

@@ -1,4 +1,5 @@
 import { cardamomFeatureImage, plantation } from '@/data/site';
+import { CertificationsSection } from '@/sections/CertificationsSection/CertificationsSection';
 import { CollectionSection } from '@/sections/CollectionSection/CollectionSection';
 import { FeatureSplitSection } from '@/sections/FeatureSplitSection/FeatureSplitSection';
 import { HeroSection } from '@/sections/HeroSection/HeroSection';
@@ -19,45 +20,46 @@ export function HomePage({ revealed = true }: { revealed?: boolean }) {
       <CollectionSection />
       <FeatureSplitSection
         dark
-        eyebrow="Grown in shade, Rich in character"
+        eyebrow="Grown in shade · Rich in character"
         title={
           <>
-            From India’s
+            Indian Coffee
             <br />
-            <em>Coffee Hills</em>
+            <em>Arabica &amp; Robusta</em>
           </>
         }
-        intro="Discover carefully sourced Arabica and Robusta green coffee beans from Karnataka’s renowned coffee-growing regions."
-        specs={['Arabica Plantation A / AA / AB', 'Robusta Cherry AA / AB', '60 kg jute bags', '20 ft container shipments']}
-        details="Curing, grading and optical sorting. Discuss European Preparation standards and EUDR traceability requirements with us. Protective inner lining and custom packaging on request."
+        intro="Carefully sourced green coffee beans from Karnataka and Kerala’s renowned coffee growing hills, prepared for European roasters and international importers."
+        specs={['Arabica Plantation A / AA / AB', 'Robusta Cherry AA / AB', 'Moisture 10.5%–12.5% max', '60 kg jute · GrainPro option']}
+        details="Washed and Natural processing, optical sorting, and European Preparation (EP) standards. Pre shipment sample approval and EUDR traceability discussed per order."
         ctaLabel="Explore Coffee Specifications"
         ctaTo="/products/arabica"
         image={plantation}
-        imageAlt="Coffee farms in the Western Ghats"
-        caption="01 / The coffee collection"
+        imageAlt="Indian coffee plantations in the Western Ghats"
+        caption="01 / Indian Coffee Collection"
       />
       <FeatureSplitSection
         reverse
-        eyebrow="A little pod, A world of fragrance"
+        eyebrow="Aromatic pods · Export graded"
         title={
           <>
-            The Fragrance
+            Indian Green
             <br />
-            <em>of South India</em>
+            <em>Cardamom &amp; Spices</em>
           </>
         }
-        intro="Premium green cardamom and carefully sourced spices, selected for quality and consistency."
-        specs={['6 mm', '7 mm', '8 mm']}
-        details="Food-grade bags and cartons. Custom packaging. Other South Indian spices sourced on request."
-        ctaLabel="Explore Spice Specifications"
+        intro="Vibrant green cardamom and South Indian spices sourced from Idukki and Tamil Nadu spice belts, selected for high essential oil content and uniform grading."
+        specs={['6 mm · 7 mm · 8 mm · 8.5 mm+', 'AGEB / AGB / AGS Grades', 'Vacuum & food grade cartons']}
+        details="Controlled-temperature curing, zero artificial colouring, and flexible LCL or FCL export quantities tailored to your destination requirements."
+        ctaLabel="Explore Cardamom Specifications"
         ctaTo="/products/cardamom"
         image={cardamomFeatureImage}
         imageAlt="Aromatic green cardamom pods sourced from South India"
-        caption="Nature’s smallest luxuries"
+        caption="02 / Green Cardamom & Spices"
       />
-      <SourcingSection />
       <TrustSection />
+      <SourcingSection />
       <QualitySection />
+      <CertificationsSection />
       <MarketsSection />
       <QuoteSection />
     </>

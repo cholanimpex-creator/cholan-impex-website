@@ -1,4 +1,5 @@
-import { Button } from '@/components/Button';
+import { Arrow } from '@/components/Arrow';
+import { Link } from '@/components/Link';
 import { PillButton } from '@/components/PillButton';
 import { heroBackground } from '@/data/site';
 
@@ -37,27 +38,31 @@ export function HeroSection({ revealed = true }: { revealed?: boolean }) {
             }`}
           >
             <PillButton to="/quote">Request a Quote</PillButton>
-            <Button to="/products" outline>
-              Explore Products
-            </Button>
+            <Link
+              to="/products"
+              className="group inline-flex h-[60px] items-center justify-center gap-4 rounded-full border border-[#173D32]/30 bg-white/85 px-7 text-[15px] font-medium whitespace-nowrap text-[#173D32] shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#173D32] hover:bg-[#173D32] hover:text-[#F5F0E6] hover:shadow-md active:translate-y-0"
+            >
+              <span>Explore Products</span>
+              <Arrow />
+            </Link>
           </div>
         </div>
       </div>
 
-      <div className="pointer-events-none relative w-full overflow-hidden pb-4 lg:absolute lg:inset-y-0 lg:right-0 lg:flex lg:w-[92%] lg:max-w-[1672px] lg:items-start lg:justify-end lg:pb-0 lg:pr-4">
-        <div className="relative ml-[-42%] aspect-[1672/941] w-[142%] sm:ml-[-28%] sm:w-[128%] lg:ml-0 lg:w-[min(100%,calc(min(84svh,780px)*1.7768))]">
+      <div className="pointer-events-none relative w-full overflow-hidden pb-4 lg:absolute lg:inset-y-0 lg:right-0 lg:flex lg:w-[54%] lg:max-w-[820px] lg:items-start lg:justify-end lg:pb-0 lg:pr-10">
+        <div className="relative mx-auto aspect-square w-[92%] max-w-[540px] lg:mx-0 lg:w-[min(100%,calc(min(84svh,780px)*0.92))] lg:max-w-none">
           <div
             aria-hidden="true"
-            className={`absolute bottom-[6%] right-[4%] h-[6%] w-[46%] rounded-full bg-[#173D32]/15 blur-xl ${
+            className={`absolute bottom-[2%] right-[8%] h-[6%] w-[76%] rounded-full bg-[#173D32]/18 blur-xl ${
               revealed ? 'animate-[crane-shadow_1.75s_cubic-bezier(0.25,0.46,0.45,0.94)_both]' : 'opacity-0'
             }`}
           />
           <img
             src={heroBackground}
-            alt="Shipping container representing Cholan Impex international export logistics"
+            alt="Royal green and antique gold shipping container representing Cholan Impex international export logistics"
             decoding="async"
             fetchPriority="high"
-            className={`relative h-full w-full origin-[70%_0%] object-contain object-top-right will-change-transform ${
+            className={`relative h-full w-full origin-[50%_0%] object-contain object-top will-change-transform ${
               revealed ? 'animate-[crane-lower_1.75s_cubic-bezier(0.25,0.46,0.45,0.94)_both]' : 'opacity-0'
             }`}
           />

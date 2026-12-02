@@ -1,5 +1,4 @@
-import { PageIntro } from '@/components/PageIntro';
-import { plantation } from '@/data/site';
+import { AboutHeroSection } from '@/sections/AboutHeroSection/AboutHeroSection';
 import { AboutStorySection } from '@/sections/AboutStorySection/AboutStorySection';
 import { LeadershipSection } from '@/sections/LeadershipSection/LeadershipSection';
 import { MarketsSection } from '@/sections/MarketsSection/MarketsSection';
@@ -10,18 +9,7 @@ import { VisionMissionSection } from '@/sections/VisionMissionSection/VisionMiss
 export function AboutPage() {
   return (
     <>
-      <PageIntro
-        label="About Cholan Impex · Chennai, India"
-        title={
-          <>
-            An Indian Heritage,
-            <br />
-            <em>A Global Trade Vision</em>
-          </>
-        }
-        text="Indian coffee, cardamom and spices for international markets. Built on quality, integrity and lasting trade relationships."
-        image={plantation}
-      />
+      <AboutHeroSection />
       <AboutStorySection />
       <VisionMissionSection />
       <LeadershipSection />

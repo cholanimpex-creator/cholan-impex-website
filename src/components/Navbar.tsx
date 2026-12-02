@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Arrow } from '@/components/Arrow';
 import { Link } from '@/components/Link';
 import { Wordmark } from '@/components/Wordmark';
-import { companyInfo, navItems } from '@/data/site';
+import { navItems } from '@/data/site';
+import { useCatalogue } from '@/lib/catalogueStore';
 
 export function Navbar({ path, revealed = true }: { path: string; revealed?: boolean }) {
   const [menu, setMenu] = useState(false);
+  const { catalogueUrl } = useCatalogue();
 
   useEffect(() => {
     setMenu(false);
@@ -44,7 +46,7 @@ export function Navbar({ path, revealed = true }: { path: string; revealed?: boo
             </Link>
           ))}
           <a
-            href={companyInfo.catalogueUrl}
+            href={catalogueUrl}
             download="Cholan-Impex-Product-Catalogue.pdf"
             className="rounded-full px-3 py-2 text-[12px] font-medium whitespace-nowrap text-[#F5F0E6] transition-colors hover:bg-white/10 hover:text-[#C6A15B] xl:px-3.5 xl:text-[13px]"
           >
@@ -91,7 +93,7 @@ export function Navbar({ path, revealed = true }: { path: string; revealed?: boo
             </Link>
           ))}
           <a
-            href={companyInfo.catalogueUrl}
+            href={catalogueUrl}
             download="Cholan-Impex-Product-Catalogue.pdf"
             onClick={() => setMenu(false)}
             className="block rounded-xl px-4 py-3 text-sm font-medium text-[#C6A15B] transition-colors hover:bg-white/10"

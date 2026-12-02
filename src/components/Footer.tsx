@@ -2,10 +2,13 @@ import { Arrow } from '@/components/Arrow';
 import { Link } from '@/components/Link';
 import { Reveal } from '@/components/Reveal';
 import { Wordmark } from '@/components/Wordmark';
-import { products } from '@/data/products';
+import { useCatalogue } from '@/lib/catalogueStore';
+import { useProducts } from '@/lib/productsStore';
 import { companyInfo, nav } from '@/data/site';
 
 export function Footer() {
+  const { products } = useProducts();
+  const { catalogueUrl } = useCatalogue();
   return (
     <footer className="bg-[#173D32] text-[#F5F0E6]">
       <div className="mx-auto max-w-[1360px] px-6 lg:px-14">
@@ -20,7 +23,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/quote"
-                className="group inline-flex items-center gap-4 rounded-full bg-[#C6A15B] py-2 pl-6 pr-2 text-sm font-semibold text-[#173D32] transition-colors hover:bg-[#d6b472]"
+                className="group inline-flex h-14 items-center gap-4 rounded-full bg-[#C6A15B] py-2 pl-6 pr-2 text-sm font-semibold whitespace-nowrap text-[#173D32] transition-colors hover:bg-[#d6b472]"
               >
                 <span>Request a Quote</span>
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#173D32] text-[#F5F0E6] transition-transform duration-200 group-hover:scale-105">
@@ -28,9 +31,9 @@ export function Footer() {
                 </span>
               </Link>
               <a
-                href={companyInfo.catalogueUrl}
+                href={catalogueUrl}
                 download="Cholan-Impex-Product-Catalogue.pdf"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-[#C6A15B]/45 px-6 py-2.5 text-sm font-medium text-[#F5F0E6] transition-colors hover:border-[#C6A15B] hover:bg-[#C6A15B]/15"
+                className="group inline-flex h-14 items-center gap-3 rounded-full border border-[#C6A15B]/45 px-7 text-sm font-medium whitespace-nowrap text-[#F5F0E6] transition-colors hover:border-[#C6A15B] hover:bg-[#C6A15B]/15"
               >
                 <span>Download Catalogue</span>
                 <Arrow />
@@ -83,7 +86,7 @@ export function Footer() {
                 ))}
                 <li>
                   <Link to="/sourcing" className="inline-flex min-h-8 items-center text-sm text-[#E5DEC9] transition-colors hover:text-[#C6A15B]">
-                    Custom Sourcing
+                    Custom Spices
                   </Link>
                 </li>
               </ul>

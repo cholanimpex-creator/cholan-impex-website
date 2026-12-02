@@ -74,7 +74,7 @@ export function useDocumentMeta(path: string) {
 }
 
 export function loadGoogleAnalytics(measurementId: string) {
-  if (!measurementId || typeof window === 'undefined') return;
+  if (!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId) || typeof window === 'undefined') return;
   if (document.getElementById('ga-gtag-script')) return;
 
   const script = document.createElement('script');

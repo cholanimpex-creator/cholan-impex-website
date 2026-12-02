@@ -1,5 +1,7 @@
 export const plantation = '/images/coffee-hills.png';
-export const heroBackground = '/images/hero/Container.webp';
+export const heroBackground = '/images/hero/Container-royal.webp';
+export const aboutHeroImage = '/images/about/about-hero-bowl-v2.webp';
+export const qualityHeroImage = '/images/quality-export/quality-hero-containers.webp';
 export const cardamomFeatureImage = '/images/Cardamom/Green%20Cardamom.webp';
 
 export type NavItem = {
@@ -195,5 +197,5 @@ export const companyInfo = {
   streetShort: 'Thambu Chetty Street, George Town · 600001',
   catalogueUrl: '/Cholan-Impex-Product-Catalogue.pdf',
   gaMeasurementId: '', // Set your GA4 Measurement ID (e.g. 'G-XXXXXXXXXX') when live
-  rfqEndpoint: '', // Optional Formspree / Web3Forms / backend endpoint for direct email delivery
+  rfqEndpoint: import.meta.env.VITE_RFQ_ENDPOINT || '',
 };

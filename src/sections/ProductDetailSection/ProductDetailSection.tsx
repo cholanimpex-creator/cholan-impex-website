@@ -5,10 +5,12 @@ import { Link } from '@/components/Link';
 import { Photo } from '@/components/Photo';
 import { ProductCard } from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
-import { products, type Product } from '@/data/products';
+import type { Product } from '@/data/products';
+import { useProducts } from '@/lib/productsStore';
 import { companyInfo } from '@/data/site';
 
 export function ProductDetailSection({ product: p }: { product: Product }) {
+  const { products } = useProducts();
   const rows: [string, string][] = [
     ['Country & Region of Origin', `${p.origin}, ${p.region}`],
     ['Product Grades', p.grades],
@@ -59,7 +61,7 @@ export function ProductDetailSection({ product: p }: { product: Product }) {
               <a
                 href={companyInfo.catalogueUrl}
                 download="Cholan-Impex-Product-Catalogue.pdf"
-                className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#173D32]/30 bg-white/85 px-6 py-3 text-sm font-medium text-[#173D32] transition-all duration-300 hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#173D32]"
+                className="group inline-flex min-h-12 items-center justify-center gap-4 rounded-full border border-[#173D32]/30 bg-white/85 px-7 py-3 text-sm font-semibold whitespace-nowrap text-[#173D32] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#173D32]"
               >
                 <span>Download Catalogue</span>
                 <Arrow />
@@ -75,7 +77,7 @@ export function ProductDetailSection({ product: p }: { product: Product }) {
             Other Export <em>Products</em>
           </h2>
         </Reveal>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {products
             .filter(x => x.id !== p.id)
             .map((x, i) => (

@@ -4,10 +4,11 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { Preloader } from '@/components/Preloader';
-import { products } from '@/data/products';
+import { useProducts } from '@/lib/productsStore';
 import { useRoute } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/seo';
 import { AboutPage } from '@/pages/AboutPage';
+import { AdminPage } from '@/pages/AdminPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { CustomSourcingPage } from '@/pages/CustomSourcingPage';
 import { HomePage } from '@/pages/HomePage';
@@ -21,9 +22,14 @@ import { TermsPage } from '@/pages/TermsPage';
 function App() {
   const { path, search } = useRoute();
   const [revealed, setRevealed] = useState(false);
+  const { products } = useProducts();
   const selectedProduct = products.find(p => path === `/products/${p.id}`);
 
   useDocumentMeta(path);
+
+  if (path === '/admin') {
+    return <AdminPage />;
+  }
 
   const renderPage = () => {
     if (path === '/') return <HomePage revealed={revealed} />;

@@ -16,7 +16,7 @@ export function Button({
   return (
     <Link
       to={to}
-      className={`group inline-flex min-h-12 items-center justify-between gap-5 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 ${
+      className={`group inline-flex min-h-12 items-center justify-center gap-4 rounded-full px-7 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 ${
         outline
           ? `border ${
               light

@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Arrow } from '@/components/Arrow';
 import { Eyebrow } from '@/components/Eyebrow';
 import { Reveal } from '@/components/Reveal';
-import { products } from '@/data/products';
+import { useProducts } from '@/lib/productsStore';
 import { companyInfo } from '@/data/site';
 
 type FormErrors = Partial<Record<string, string>>;
@@ -18,6 +18,7 @@ export function QuoteSection({
   product?: string;
   search?: string;
 }) {
+  const { products } = useProducts();
   const productParam = new URLSearchParams(search).get('product');
   const queryProduct = products.find(p => p.id === productParam)?.name || product;
   const mountedAtRef = useRef<number>(Date.now());
@@ -51,7 +52,8 @@ export function QuoteSection({
     const contactNumber = String(data.get('Contact Number with Country Code') || '').trim();
     const destinationCountry = String(data.get('Destination Country') || '').trim();
     const interestedProduct = String(data.get('Interested Product') || '').trim();
-    const requiredQuantity = String(data.get('Required Quantity (KG/MT)') || '').trim();
+    const requiredQuantity = String(data.get('Required Quantity') || '').trim();
+    const quantityUnit = String(data.get('Quantity Unit') || 'MT').trim();
     const requiredGrade = String(data.get('Required Grade') || '').trim();
     const packagingReq = String(data.get('Packaging Requirements') || '').trim();
     const additionalReq = String(data.get('Additional Requirements') || '').trim();
@@ -66,7 +68,7 @@ export function QuoteSection({
     }
     if (destinationCountry.length < 2) nextErrors.destinationCountry = 'Please specify the destination country.';
     if (!interestedProduct) nextErrors.interestedProduct = 'Please select an interested product.';
-    if (!requiredQuantity) nextErrors.requiredQuantity = 'Please specify quantity in KG or MT.';
+    if (!requiredQuantity) nextErrors.requiredQuantity = 'Please specify the required quantity.';
     if (!humanConfirmed) nextErrors.humanConfirmed = 'Please confirm this is a genuine B2B enquiry.';
 
     if (Object.keys(nextErrors).length > 0) {
@@ -83,10 +85,10 @@ export function QuoteSection({
       `Full Name: ${fullName}`,
       `Company Name: ${companyName}`,
       `Business Email: ${businessEmail}`,
-      `Contact Number (with Country Code): ${contactNumber}`,
+      `Contact Number: ${contactNumber}`,
       `Destination Country: ${destinationCountry}`,
       `Interested Product: ${interestedProduct}`,
-      `Required Quantity (KG/MT): ${requiredQuantity}`,
+      `Required Quantity: ${requiredQuantity} ${quantityUnit}`,
       `Required Grade: ${requiredGrade || 'To be discussed'}`,
       `Packaging Requirements: ${packagingReq || 'Standard export packaging'}`,
       `Additional Requirements: ${additionalReq || 'None'}`,
@@ -97,11 +99,16 @@ export function QuoteSection({
     if (companyInfo.rfqEndpoint) {
       try {
         setSubmitting(true);
+        const isAppsScript = companyInfo.rfqEndpoint.includes('script.google.com');
         const res = await fetch(companyInfo.rfqEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          ...(isAppsScript ? { mode: 'no-cors' as RequestMode } : {}),
+          headers: {
+            'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
+          },
           body: JSON.stringify({
             reference,
+            timestamp: new Date().toISOString(),
             fullName,
             companyName,
             businessEmail,
@@ -109,13 +116,15 @@ export function QuoteSection({
             destinationCountry,
             interestedProduct,
             requiredQuantity,
+            quantityUnit,
             requiredGrade,
-            packagingReq,
-            additionalReq,
+            packagingRequirements: packagingReq,
+            additionalRequirements: additionalReq,
+            b2bConsent: humanConfirmed ? 'Yes' : 'No',
             to: companyInfo.email,
           }),
         });
-        setDispatchedViaApi(res.ok);
+        setDispatchedViaApi(isAppsScript || res.ok);
       } catch {
         setDispatchedViaApi(false);
       } finally {
@@ -289,7 +298,7 @@ export function QuoteSection({
                         {p.name}
                       </option>
                     ))}
-                    <option value="Custom Sourcing">Custom Sourcing</option>
+                    <option value="Custom Spices">Custom Spices</option>
                   </select>
                 </label>
                 {errors.interestedProduct && <p className="mt-1 text-xs text-red-700">{errors.interestedProduct}</p>}
@@ -297,8 +306,27 @@ export function QuoteSection({
 
               <div>
                 <label className="text-[12px] font-semibold text-[#173D32]">
-                  Required Quantity (KG/MT) *
-                  <input name="Required Quantity (KG/MT)" type="text" required placeholder="e.g. 5 MT or 1 x 20 ft FCL" className={fieldClass} />
+                  Required Quantity *
+                  <div className="mt-2 flex gap-2">
+                    <input
+                      name="Required Quantity"
+                      type="text"
+                      required
+                      placeholder="e.g. 5 or 500"
+                      className="block min-h-12 w-full rounded-xl border border-[#173D32]/20 bg-[#F5F0E6]/70 px-3.5 text-sm text-[#173D32] placeholder:text-[#5C4940]/60 transition-colors focus:border-[#173D32] focus:bg-white focus:outline-none"
+                    />
+                    <select
+                      name="Quantity Unit"
+                      aria-label="Quantity Unit"
+                      defaultValue="MT"
+                      className="block min-h-12 w-28 shrink-0 rounded-xl border border-[#173D32]/20 bg-[#F5F0E6]/70 px-2.5 text-sm font-medium text-[#173D32] transition-colors focus:border-[#173D32] focus:bg-white focus:outline-none"
+                    >
+                      <option value="MT">MT</option>
+                      <option value="KG">KG</option>
+                      <option value="20 ft FCL">20 ft FCL</option>
+                      <option value="40 ft FCL">40 ft FCL</option>
+                    </select>
+                  </div>
                 </label>
                 {errors.requiredQuantity && <p className="mt-1 text-xs text-red-700">{errors.requiredQuantity}</p>}
               </div>

@@ -1,13 +1,24 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/Button';
 import { ProductCard } from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
-import { products } from '@/data/products';
+import { useCategories, useProducts } from '@/lib/productsStore';
 
 export function CatalogueSection() {
+  const { products } = useProducts();
+  const { categoryNames } = useCategories();
   const [filter, setFilter] = useState('All Products');
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(8);
+
+  const categories = useMemo(
+    () => [
+      'All Products',
+      ...Array.from(new Set([...categoryNames, ...products.map(p => p.category).filter(Boolean)])),
+    ],
+    [categoryNames, products],
+  );
+
   const filtered = products.filter(
     p =>
       (filter === 'All Products' || p.category === filter) &&
@@ -18,7 +29,7 @@ export function CatalogueSection() {
     <section className="mx-auto max-w-[1360px] px-6 py-16 lg:px-14">
       <div className="mb-10 flex flex-wrap items-center justify-between gap-5">
         <div aria-label="Product categories" className="flex flex-wrap gap-2.5">
-          {['All Products', 'Indian Coffee', 'Cardamom', 'Spices', 'Custom Sourcing'].map(c => (
+          {categories.map(c => (
             <button
               key={c}
               type="button"
@@ -67,9 +78,9 @@ export function CatalogueSection() {
       <p className="mb-6 text-sm text-[#5C4940]" aria-live="polite">
         {filtered.length} products
       </p>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.slice(0, limit).map((p, i) => (
-          <Reveal key={p.id} variant="up" delay={(i % 4) * 75} className="flex">
+          <Reveal key={p.id} variant="up" delay={(i % 3) * 75} className="flex">
             <ProductCard product={p} />
           </Reveal>
         ))}
@@ -77,12 +88,17 @@ export function CatalogueSection() {
       {!filtered.length && (
         <div className="rounded-2xl border border-[#173D32]/15 bg-white p-10 shadow-[0_10px_28px_-14px_rgba(23,61,50,0.12)]">
           <h3 className="font-serif text-3xl text-[#173D32]">
-            {filter === 'Custom Sourcing' ? 'Custom Indian Agricultural Sourcing' : 'No matching products.'}
+            {filter === 'Custom Spices' ? 'Custom Spices Sourced to Your Specification' : 'No matching products.'}
           </h3>
           <p className="my-5 max-w-xl text-[15px] leading-7 text-[#5C4940]">
-            We source Indian coffee, cardamom, spices, and agricultural commodities to buyer specifications. Share your requirements with our export desk.
+            We source custom Indian spices, coffee, and cardamom to buyer specifications. Share your requirements with our export desk.
           </p>
-          <Button to="/sourcing">Explore Sourcing &amp; Export</Button>
+          <div className="flex flex-wrap gap-4">
+            <Button to="/quote?product=Custom%20Spices">Request Custom Spices Quote</Button>
+            <Button to="/sourcing" outline>
+              Explore Sourcing &amp; Export
+            </Button>
+          </div>
         </div>
       )}
       {filtered.length > limit && (

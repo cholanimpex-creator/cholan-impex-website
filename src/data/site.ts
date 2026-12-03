@@ -183,7 +183,7 @@ export const companyInfo = {
   founderRole: 'Founder and Managing Director',
   coFounder: 'Sanaullah N',
   coFounderRole: 'Co-Founder and Managing Director',
-  email: 'exports@cholanimpex.com',
+  email: 'info@cholanimpex.com',
   infoEmail: 'info@cholanimpex.com',
   phoneDisplay: '+91 98404 67722',
   phoneHref: 'tel:+919840467722',

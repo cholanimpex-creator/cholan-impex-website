@@ -107,9 +107,6 @@ export function Footer() {
                 <a href={`mailto:${companyInfo.email}`} className="block py-0.5 text-[#F5F0E6] transition-colors hover:text-[#C6A15B]">
                   {companyInfo.email}
                 </a>
-                <a href={`mailto:${companyInfo.infoEmail}`} className="block py-0.5 text-xs text-[#E5DEC9] transition-colors hover:text-[#C6A15B]">
-                  {companyInfo.infoEmail}
-                </a>
                 <a href={companyInfo.phoneHref} className="block py-0.5 text-[#E5DEC9] transition-colors hover:text-[#C6A15B]">
                   {companyInfo.phoneDisplay}
                 </a>

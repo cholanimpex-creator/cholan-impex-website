@@ -41,7 +41,7 @@ const ROUTE_META: Record<string, MetaSpec> = {
   '/contact': {
     title: 'Contact Us | Cholan Impex, Chennai, India Export Office',
     description:
-      'Contact Cholan Impex Private Limited in Chennai, India via email (exports@cholanimpex.com), WhatsApp, Telegram, LinkedIn, or our B2B enquiry form.',
+      'Contact Cholan Impex Private Limited in Chennai, India via email (info@cholanimpex.com), WhatsApp, Telegram, LinkedIn, or our B2B enquiry form.',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Cholan Impex Private Limited',

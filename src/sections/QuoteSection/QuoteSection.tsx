@@ -3,6 +3,7 @@ import { Arrow } from '@/components/Arrow';
 import { Eyebrow } from '@/components/Eyebrow';
 import { Reveal } from '@/components/Reveal';
 import { useProducts } from '@/lib/productsStore';
+import { supabase } from '@/lib/supabase';
 import { companyInfo } from '@/data/site';
 
 type FormErrors = Partial<Record<string, string>>;
@@ -96,42 +97,71 @@ export function QuoteSection({
 
     setEmailBody(formatted);
 
-    if (companyInfo.rfqEndpoint) {
-      try {
-        setSubmitting(true);
-        const isAppsScript = companyInfo.rfqEndpoint.includes('script.google.com');
-        const res = await fetch(companyInfo.rfqEndpoint, {
-          method: 'POST',
-          ...(isAppsScript ? { mode: 'no-cors' as RequestMode } : {}),
-          headers: {
-            'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
-          },
-          body: JSON.stringify({
-            reference,
-            timestamp: new Date().toISOString(),
-            fullName,
-            companyName,
-            businessEmail,
-            contactNumber,
-            destinationCountry,
-            interestedProduct,
-            requiredQuantity,
-            quantityUnit,
-            requiredGrade,
-            packagingRequirements: packagingReq,
-            additionalRequirements: additionalReq,
-            b2bConsent: humanConfirmed ? 'Yes' : 'No',
-            to: companyInfo.email,
-          }),
-        });
-        setDispatchedViaApi(isAppsScript || res.ok);
-      } catch {
-        setDispatchedViaApi(false);
-      } finally {
-        setSubmitting(false);
-      }
-    } else {
+    try {
+      setSubmitting(true);
+
+      const emailPromise = supabase.functions.invoke('send-rfq-email', {
+        body: {
+          reference,
+          fullName,
+          companyName,
+          businessEmail,
+          contactNumber,
+          destinationCountry,
+          interestedProduct,
+          requiredQuantity,
+          quantityUnit,
+          requiredGrade,
+          packagingRequirements: packagingReq,
+          additionalRequirements: additionalReq,
+          b2bConsent: humanConfirmed ? 'Yes' : 'No',
+          _company_website: honeypot,
+        },
+      });
+
+      const rfqEndpointPromise = companyInfo.rfqEndpoint
+        ? (() => {
+            const isAppsScript = companyInfo.rfqEndpoint.includes('script.google.com');
+            return fetch(companyInfo.rfqEndpoint, {
+              method: 'POST',
+              ...(isAppsScript ? { mode: 'no-cors' as RequestMode } : {}),
+              headers: {
+                'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
+              },
+              body: JSON.stringify({
+                reference,
+                timestamp: new Date().toISOString(),
+                fullName,
+                companyName,
+                businessEmail,
+                contactNumber,
+                destinationCountry,
+                interestedProduct,
+                requiredQuantity,
+                quantityUnit,
+                requiredGrade,
+                packagingRequirements: packagingReq,
+                additionalRequirements: additionalReq,
+                b2bConsent: humanConfirmed ? 'Yes' : 'No',
+                to: companyInfo.email,
+              }),
+            }).then(res => isAppsScript || res.ok);
+          })()
+        : Promise.resolve(false);
+
+      const [emailResult, endpointResult] = await Promise.allSettled([emailPromise, rfqEndpointPromise]);
+
+      const emailOk =
+        emailResult.status === 'fulfilled' &&
+        !emailResult.value.error &&
+        Boolean(emailResult.value.data?.ok);
+      const endpointOk = endpointResult.status === 'fulfilled' && Boolean(endpointResult.value);
+
+      setDispatchedViaApi(emailOk || endpointOk);
+    } catch {
       setDispatchedViaApi(false);
+    } finally {
+      setSubmitting(false);
     }
 
     setDone(true);
@@ -157,9 +187,6 @@ export function QuoteSection({
             <a href={`mailto:${companyInfo.email}`} className="group inline-flex min-h-9 items-center gap-2 transition-colors hover:text-[#A88442]">
               <span className="underline underline-offset-4">{companyInfo.email}</span>
               <Arrow className="h-3.5 w-3.5" />
-            </a>
-            <a href={`mailto:${companyInfo.infoEmail}`} className="block py-1 text-xs text-[#5C4940] transition-colors hover:text-[#173D32]">
-              General enquiries: {companyInfo.infoEmail}
             </a>
             <a href={companyInfo.phoneHref} className="flex min-h-9 items-center transition-colors hover:text-[#A88442]">
               {companyInfo.phoneDisplay}
@@ -200,7 +227,7 @@ export function QuoteSection({
               </h3>
               <p className="my-5 text-[15px] leading-7 text-[#5C4940]">
                 {dispatchedViaApi
-                  ? `Your Request for Quotation has been sent directly to ${companyInfo.email}. Our export desk will respond within 1–2 business days.`
+                  ? `Thank you for reaching us. A confirmation email has been sent to your inbox from ${companyInfo.infoEmail}, and our export desk will contact you within 24 hours.`
                   : `Your RFQ is validated and ready. Click below to send it directly to ${companyInfo.email} from your email client, or copy the formatted enquiry details below.`}
               </p>
               <div className="flex flex-wrap items-center gap-4">
